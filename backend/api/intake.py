@@ -100,12 +100,6 @@ CONTEXT_COMPLETE
 All five fields must be non-empty strings. Use your best inference for any field not explicitly stated.
 The "notes" field captures any extra useful context from the conversation."""
 
-## Output format when complete
-
-CONTEXT_COMPLETE
-{"idea": "...", "niche": "...", "target_customer": "...", "core_pain": "...", "existing_solutions": "...", "notes": ""}"""
->>>>>>> b8825efc35171fe29bf8c199a661cad4cce4d424
-
 # ---------------------------------------------------------------------------
 # Request / Response models
 # ---------------------------------------------------------------------------
