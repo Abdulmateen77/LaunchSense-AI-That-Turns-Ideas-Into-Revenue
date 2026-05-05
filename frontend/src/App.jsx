@@ -11,7 +11,7 @@ import { MessageList } from "./components/MessageList";
 import { Composer } from "./components/Composer";
 import { WelcomePanel } from "./components/WelcomePanel";
 import { buildAbsolutePackageUrl, fetchStoredPackage, getHealth, sendIntakeMessage, validateIdea } from "./lib/api";
-import { loadState, saveState } from "./lib/persist";
+import { loadState, saveState, clearState } from "./lib/persist";
 import {
   canStartGeneration,
   chatActionTypes,
@@ -65,39 +65,20 @@ export default function App() {
   const activeThread = selectActiveThread(state);
   const { user, signIn, signOut, isLoading } = useUser();
 
-  // Hard gate — show login screen until authenticated
-  if (!isLoading && !user) {
-    return <LoginPage />;
-  }
-
   useEffect(() => {
     let cancelled = false;
 
     async function loadHealth() {
       try {
         await getHealth();
-
-        if (!cancelled) {
-          dispatch({
-            type: chatActionTypes.SET_BACKEND_STATUS,
-            payload: { status: "connected" }
-          });
-        }
+        if (!cancelled) dispatch({ type: chatActionTypes.SET_BACKEND_STATUS, payload: { status: "connected" } });
       } catch {
-        if (!cancelled) {
-          dispatch({
-            type: chatActionTypes.SET_BACKEND_STATUS,
-            payload: { status: "unavailable" }
-          });
-        }
+        if (!cancelled) dispatch({ type: chatActionTypes.SET_BACKEND_STATUS, payload: { status: "unavailable" } });
       }
     }
 
     void loadHealth();
-
-    return () => {
-      cancelled = true;
-    };
+    return () => { cancelled = true; };
   }, []);
 
   // Persist threads + sidebar state on every change (debounced to avoid blocking on rapid SSE updates)
@@ -110,16 +91,27 @@ export default function App() {
     () => () => {
       generationControllersRef.current.forEach(({ controller, timeoutId }) => {
         controller.abort();
-
-        if (timeoutId) {
-          clearTimeout(timeoutId);
-        }
+        if (timeoutId) clearTimeout(timeoutId);
       });
-
       generationControllersRef.current.clear();
     },
     []
   );
+
+  // Hard gate — render login page until auth resolves
+  if (isLoading) {
+    return (
+      <div className="login-shell">
+        <div className="login-card">
+          <p style={{ color: "var(--muted)", fontSize: "0.9rem" }}>Loading…</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (!user) {
+    return <LoginPage />;
+  }
 
   function clearGenerationController(threadId) {
     const entry = generationControllersRef.current.get(threadId);
@@ -149,6 +141,7 @@ export default function App() {
   }
 
   function handleLogout() {
+    clearState();
     signOut();
   }
 
@@ -270,15 +263,10 @@ export default function App() {
       const validation = await validateIdea(context);
       dispatch({ type: chatActionTypes.VALIDATION_RECEIVED, threadId, validation });
     } catch (error) {
-      // If validate endpoint is unavailable, skip straight to generation
-      const msg = formatError(error).toLowerCase();
-      if (msg.includes("not found") || msg.includes("404") || msg.includes("failed to fetch") || msg.includes("network")) {
-        dispatch({ type: chatActionTypes.VALIDATION_SKIPPED, threadId });
-        await startGeneration(threadId);
-      } else {
-        const errorMessage = formatError(error);
-        dispatch({ type: chatActionTypes.THREAD_ERROR_RECORDED, threadId, errorMessage });
-      }
+      // Any validation failure — skip straight to generation rather than erroring the thread
+      console.warn("Validation skipped:", formatError(error));
+      dispatch({ type: chatActionTypes.VALIDATION_SKIPPED, threadId });
+      await startGeneration(threadId);
     }
   }
 
@@ -317,9 +305,10 @@ export default function App() {
       return;
     }
 
+    // Re-read thread from current state to avoid stale busy flag
     const thread = state.threads.find((item) => item.id === threadId);
 
-    if (!thread || !thread.context || thread.busy) {
+    if (!thread || !thread.context) {
       return;
     }
 

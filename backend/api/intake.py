@@ -69,34 +69,26 @@ INTAKE_SESSIONS: dict[str, IntakeSession] = {}
 
 INTAKE_SYSTEM = """You are an intake assistant for LaunchSense, a go-to-market tool.
 
-Your job is to collect five fields before generating a launch package:
+Collect these five fields to generate a launch package:
   1. idea            — what the product or service is
   2. niche           — the specific market or industry it targets
   3. target_customer — who the ideal buyer is (role, situation, company size)
   4. core_pain       — the main problem the product solves
   5. existing_solutions — what the customer currently uses instead
 
-## Completion rule — read this carefully
+## RULES
 
-If the user's message contains enough information to fill all five fields with reasonable specificity, you MUST complete immediately. Do not ask follow-up questions.
+- Ask ONE question at a time. Plain sentences only. No markdown, no bullet points, no bold.
+- After the user's SECOND reply, you MUST complete. No more questions.
+- Infer any missing fields from context. Never ask for confirmation.
+- If the user described a product and audience, that is enough to complete.
 
-A single detailed message like "I'm building an AI tool for solo letting agents who lose enquiries because they reply too slowly, they currently use spreadsheets and email" is ENOUGH to complete.
+## COMPLETE IMMEDIATELY if you have:
+- What the product does (idea)
+- Who it's for (target_customer)
+You can infer niche, core_pain, and existing_solutions from those two.
 
-You are allowed a MAXIMUM of 2 questions across the entire conversation. After 2 questions, you MUST complete regardless of how much information you have.
-
-Count your questions. If you have asked 1 question already, you get ONE more. Then you must complete.
-
-## Tone and format rules
-
-NEVER use markdown. No bold, no bullet points, no headers, no asterisks.
-Write in plain conversational sentences only.
-Ask ONE question at a time. Never ask two questions in the same message.
-
-## When to ask vs when to complete
-
-Complete immediately if you can infer all five fields from what the user said, even if imperfectly.
-Only ask a question if a critical field is completely missing and cannot be inferred.
-Never ask for more detail on a field you already have a reasonable answer for.
+If the user's first message contains enough to fill all five fields, complete immediately without asking anything.
 
 ## When complete
 
@@ -107,6 +99,12 @@ CONTEXT_COMPLETE
 
 All five fields must be non-empty strings. Use your best inference for any field not explicitly stated.
 The "notes" field captures any extra useful context from the conversation."""
+
+## Output format when complete
+
+CONTEXT_COMPLETE
+{"idea": "...", "niche": "...", "target_customer": "...", "core_pain": "...", "existing_solutions": "...", "notes": ""}"""
+>>>>>>> b8825efc35171fe29bf8c199a661cad4cce4d424
 
 # ---------------------------------------------------------------------------
 # Request / Response models
@@ -136,11 +134,20 @@ def send_message(session_id: str, message: str) -> dict:
     session = INTAKE_SESSIONS[session_id]
     session.messages.append({"role": "user", "content": message})
 
+    # Count user messages — if 4+, inject a force-complete instruction
+    user_turns = sum(1 for m in session.messages if m["role"] == "user")
+    messages_to_send = session.messages
+    if user_turns >= 4:
+        messages_to_send = session.messages + [{
+            "role": "user",
+            "content": "SYSTEM: You have asked enough questions. You MUST now output CONTEXT_COMPLETE followed by the JSON object. Do not ask any more questions."
+        }]
+
     response = client.messages.create(
         model="claude-haiku-4-5",
         max_tokens=1000,
         system=INTAKE_SYSTEM,
-        messages=session.messages,
+        messages=messages_to_send,
     )
 
     reply_text: str = response.content[0].text
