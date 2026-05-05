@@ -1,0 +1,62 @@
+version: 2.1
+
+jobs:
+  # ── Frontend ──────────────────────────────────────────────────────────────
+  frontend-build:
+    docker:
+      - image: cimg/node:20.18
+    working_directory: ~/repo/frontend
+    steps:
+      - checkout:
+          path: ~/repo
+      - restore_cache:
+          keys:
+            - node-deps-v1-{{ checksum "package.json" }}
+            - node-deps-v1-
+      - run:
+          name: Install dependencies
+          command: npm ci
+      - save_cache:
+          key: node-deps-v1-{{ checksum "package.json" }}
+          paths:
+            - node_modules
+      - run:
+          name: Build
+          command: npm run build
+      - store_artifacts:
+          path: dist
+          destination: frontend-dist
+
+  # ── Backend ───────────────────────────────────────────────────────────────
+  backend-lint:
+    docker:
+      - image: cimg/python:3.12
+    working_directory: ~/repo/backend
+    steps:
+      - checkout:
+          path: ~/repo
+      - restore_cache:
+          keys:
+            - pip-deps-v1-{{ checksum "requirements.txt" }}
+            - pip-deps-v1-
+      - run:
+          name: Install dependencies
+          command: pip install --quiet -r requirements.txt
+      - save_cache:
+          key: pip-deps-v1-{{ checksum "requirements.txt" }}
+          paths:
+            - ~/.cache/pip
+      - run:
+          name: Check syntax (py_compile)
+          command: |
+            python -m py_compile main.py
+            find . -name "*.py" \
+              -not -path "./.venv/*" \
+              -not -path "./__pycache__/*" \
+              | xargs python -m py_compile
+
+workflows:
+  ci:
+    jobs:
+      - frontend-build
+      - backend-lint

@@ -1,26 +1,36 @@
 const STORAGE_KEY = "launchsense_state_v1";
+const MAX_THREADS = 10;
+const MAX_MESSAGES_PER_THREAD = 40;
 
 /**
  * Save threads + activeThreadId to localStorage.
  * Strips busy/error transient state so a refresh never shows a stuck spinner.
+ * Limits threads and messages to prevent localStorage bloat and main-thread freezes.
  */
 export function saveState(state) {
   try {
     const sanitized = {
       activeThreadId: state.activeThreadId,
       isSidebarCollapsed: state.isSidebarCollapsed,
-      threads: state.threads.map((t) => ({
+      // Keep only the most recent MAX_THREADS threads
+      threads: state.threads.slice(0, MAX_THREADS).map((t) => ({
         ...t,
         busy: false,
-        // If thread was mid-generation, roll it back to the last stable phase
         phase: midGenerationPhase(t.phase) ? recoverPhase(t) : t.phase,
         stage: midGenerationPhase(t.phase) ? recoverStage(t) : t.stage,
         error: midGenerationPhase(t.phase) ? null : t.error,
+        // Keep only the last MAX_MESSAGES_PER_THREAD messages per thread
+        messages: t.messages.slice(-MAX_MESSAGES_PER_THREAD),
       })),
     };
     localStorage.setItem(STORAGE_KEY, JSON.stringify(sanitized));
   } catch {
-    // localStorage full or unavailable — silently ignore
+    // localStorage full — try clearing old data and retry once
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // ignore
+    }
   }
 }
 

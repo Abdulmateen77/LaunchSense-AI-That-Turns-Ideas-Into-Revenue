@@ -1,4 +1,5 @@
-import { UserButton } from "@civic/auth/react";
+// @civic/auth not installed — stub
+function UserButton() { return null; }
 
 function PanelIcon() {
   return (

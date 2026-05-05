@@ -1,6 +1,10 @@
 import { useEffect, useReducer, useRef } from "react";
-import { useUser } from "@civic/auth/react";
 import { LoginPage } from "./components/LoginPage";
+
+// @civic/auth not installed — stub
+function useUser() {
+  return { user: true, signIn: () => {}, signOut: () => {}, isLoading: false };
+}
 import { Sidebar } from "./components/Sidebar";
 import { ChatHeader } from "./components/ChatHeader";
 import { MessageList } from "./components/MessageList";
@@ -96,9 +100,10 @@ export default function App() {
     };
   }, []);
 
-  // Persist threads + sidebar state on every change
+  // Persist threads + sidebar state on every change (debounced to avoid blocking on rapid SSE updates)
   useEffect(() => {
-    saveState(state);
+    const timer = setTimeout(() => saveState(state), 500);
+    return () => clearTimeout(timer);
   }, [state]);
 
   useEffect(

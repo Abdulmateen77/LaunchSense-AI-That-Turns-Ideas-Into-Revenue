@@ -666,15 +666,19 @@ export function chatReducer(state, action) {
             nextBusy = true;
             nextPreview = action.data?.label || thread.preview;
 
-            if (statusText && thread.messages[thread.messages.length - 1]?.text !== statusText) {
-              nextMessages = [
-                ...thread.messages,
-                createMessage({
-                  role: "system",
-                  kind: "status",
-                  text: statusText
-                })
-              ];
+            if (statusText) {
+              // Upsert: replace existing status message instead of appending a new one
+              const existingStatusIdx = thread.messages.findLastIndex((m) => m.kind === "status");
+              if (existingStatusIdx !== -1) {
+                nextMessages = thread.messages.map((m, i) =>
+                  i === existingStatusIdx ? { ...m, text: statusText } : m
+                );
+              } else {
+                nextMessages = [
+                  ...thread.messages,
+                  createMessage({ role: "system", kind: "status", text: statusText })
+                ];
+              }
             }
             break;
           }

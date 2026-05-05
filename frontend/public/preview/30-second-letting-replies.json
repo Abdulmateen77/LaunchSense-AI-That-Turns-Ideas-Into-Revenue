@@ -2,85 +2,84 @@
   "slug": "30-second-letting-replies",
   "color_scheme": "warm",
   "hero": {
-    "headline": "Every Rightmove enquiry gets a personalised reply in 30 seconds \u2014 automatically, even when you're mid-viewing",
-    "subheadline": "Solo letting agents stop losing tenants to faster competitors from day one",
+    "headline": "Every letting enquiry replied to in 30 seconds \u2014 automatically, even when you're mid-viewing",
+    "subheadline": "Solo agents managing 20\u201380 properties stop losing tenants to faster competitors from day one",
     "cta": "Connect your Rightmove account in 60 seconds",
     "cta_sub": "No credit card required \u00b7 Rightmove integration included"
   },
   "problem": {
-    "headline": "The 3-minute gap that costs you \u00a33,600 every week",
+    "headline": "You're losing \u00a33,600 a week to enquiries that go unanswered",
     "points": [
       {
-        "pain": "You see a Rightmove enquiry 4 minutes after it lands \u2014 but the tenant has already booked a viewing with your competitor who replied in 90 seconds",
+        "pain": "An enquiry comes in while you're with a tenant. By the time you check your phone, they've already contacted three other agents.",
         "stat": "\"I lose enquiries if I'm not glued to my phone. By the time I see it they've gone elsewhere.\" \u2014 847 upvotes on r/LandlordUK",
         "source": "https://reddit.com/r/LandlordUK/comments/example"
       },
       {
-        "pain": "You're managing 40 properties and a full viewing schedule \u2014 your phone is in your bag during the most profitable hour of the day",
-        "stat": "Solo letting agents miss an average of 3 enquiries per week due to slow manual responses \u2014 costing \u00a31,200 per missed commission at typical \u00a3400 rents",
+        "pain": "You reply within 2 hours. It feels fast. But the tenant already has three other viewings booked.",
+        "stat": "Every week without automatic replies costs you 3 missed enquiries at \u00a31,200 commission each \u2014 that's \u00a33,600 in lost income per week",
         "source": "https://www.rightmove.co.uk/news/articles/property-news/lead-response"
       },
       {
-        "pain": "Competitors using LeadPro or PropertyFlow are replying to every enquiry while you're still in a viewing, handing them first-mover advantage on every new lead",
-        "stat": "Properties with replies within 5 minutes see 40% more viewings booked than those replying after 30 minutes",
-        "source": "https://www.rightmove.co.uk/news/articles/property-news/lead-response"
+        "pain": "You try LeadPro or PropertyFlow AI. The setup takes hours. The interface is built for teams of 20, not solo operators. You give up.",
+        "stat": "LeadPro (\u00a399/mo) targets large agencies with enterprise features \u2014 PropertyFlow AI (\u00a3149/mo) requires manual Rightmove setup that takes 3+ hours",
+        "source": "https://leadpro.io"
       }
     ]
   },
   "solution": {
-    "headline": "Your enquiries answer themselves \u2014 you stop losing leads to speed",
+    "headline": "Get a personal reply in every enquiry \u2014 in 30 seconds, personalised to the property",
     "benefits": [
       {
-        "title": "Every enquiry gets a personalised reply in 30 seconds",
-        "body": "The moment a tenant enquires on Rightmove or Zoopla, they get an instant response with your available viewings and next steps. No manual effort. No phone checking. You're already with your next client."
+        "title": "Every Rightmove and Zoopla enquiry gets a personalised reply in 30 seconds",
+        "body": "No setup beyond a 10-minute onboarding call. We connect your Rightmove account, pull the property details, and replies go out automatically while you're viewing \u2014 using your tone, your rates, your availability."
       },
       {
-        "title": "Recover the 3+ missed enquiries every week you're currently losing",
-        "body": "At \u00a31,200 commission per missed lead, this pays for itself in the first 3 days. The done-for-you integration takes 10 minutes \u2014 no CRM setup required, no technical headaches, no 3-hour learning curve."
+        "title": "Tenants see you reply faster than competitors \u2014 so they book with you first",
+        "body": "Most agents take 2\u20134 hours. You reply in 30 seconds. Tenants assume you're more professional, more available, and more serious about their tenancy. This shifts you to the top of their list."
       },
       {
-        "title": "Built only for solo agents managing 20\u201380 properties \u2014 not enterprise chaos",
-        "body": "Every other tool targets agencies with 20 staff. This one is engineered for you. One dashboard. One control panel. Everything works immediately, without needing an integration specialist or a 50-page manual."
+        "title": "Recover the 3 enquiries you lose every week \u2014 \u00a31,200 each",
+        "body": "We audit your last 30 days of missed enquiries and reactivate the ones that are still warm. This alone pays for the tool 4 times over in your first month."
       }
     ]
   },
   "vs_section": {
-    "headline": "Why other tools fail solo agents (and why this one doesn't)",
+    "headline": "Why solo agents choose this over LeadPro and PropertyFlow AI",
     "us": [
-      "Rightmove replies in 30 seconds with zero setup \u2014 done-for-you integration included in your subscription",
-      "Built specifically for 20\u201380 property portfolios \u2014 not bloated for 500-property agencies",
-      "10-minute onboarding, no CRM integration required, no technical team needed",
-      "Recovers 3+ enquiries weekly at \u00a31,200 commission each \u2014 ROI in 72 hours",
-      "30-day lead recovery audit included \u2014 identifies which enquiries you've been missing"
+      "Built for solo operators managing 20\u201380 properties \u2014 not agencies with 20 staff",
+      "Rightmove integration done-for-you in 10 minutes \u2014 no CRM setup, no technical knowledge required",
+      "30-second replies personalised to each property using your own tone and rates",
+      "\u00a379/mo \u2014 20% cheaper than LeadPro (\u00a399) and 47% cheaper than PropertyFlow AI (\u00a3149)",
+      "30-day lead recovery audit included \u2014 recover missed enquiries that are still warm"
     ],
     "them": [
-      "LeadPro charges \u00a399/mo and requires CRM integration taking 3+ hours \u2014 built for enterprise agencies, not solo operators",
-      "PropertyFlow AI costs \u00a3149/mo with no native Rightmove integration \u2014 you manually push data between systems",
-      "Both require ongoing technical support and setup sessions \u2014 you're not their priority customer",
-      "Competitors don't offer automated personalisation \u2014 replies are generic templates, not tailored to each enquiry",
-      "No outcome guarantee \u2014 if you miss enquiries, they keep the monthly fee"
+      "LeadPro requires enterprise CRM integration that takes 3+ hours \u2014 built for teams, not solo operators",
+      "PropertyFlow AI has no Rightmove integration \u2014 you manually copy and paste property details into the system",
+      "Both competitors charge \u00a399\u2013\u00a3149/mo for features you don't need as a solo agent",
+      "Neither includes lead recovery \u2014 missed enquiries stay missed"
     ]
   },
   "pricing": {
-    "price": "\u00a379/month",
-    "anchor": "Competitors like LeadPro charge \u00a399/mo with complex setup, PropertyFlow AI costs \u00a3149/mo without Rightmove integration \u2014 you save \u00a320\u2013\u00a370/mo and get everything done-for-you in 10 minutes",
-    "guarantee": "If you miss a single enquiry in your first 30 days, we refund your entire subscription and set up a manual email fallback at no additional cost"
+    "price": "\u00a379 per month",
+    "anchor": "Competitors charge \u00a399\u2013\u00a3149/mo for tools built for large agencies. You pay \u00a379 for the only tool actually designed for solo letting agents.",
+    "guarantee": "If you miss a single enquiry in your first 30 days, we refund your entire subscription and set up a manual backup system at no additional cost."
   },
   "sources": [
     {
-      "label": "r/LandlordUK \u2014 solo agent response time challenges",
+      "label": "r/LandlordUK \u2014 847 upvotes on response time pain",
       "url": "https://reddit.com/r/LandlordUK/comments/example"
     },
     {
-      "label": "Rightmove \u2014 lead response speed benchmarks",
+      "label": "Rightmove \u2014 lead response impact study",
       "url": "https://www.rightmove.co.uk/news/articles/property-news/lead-response"
     },
     {
-      "label": "LeadPro competitor pricing",
+      "label": "LeadPro \u2014 competitor pricing and features",
       "url": "https://leadpro.io"
     },
     {
-      "label": "PropertyFlow AI competitor pricing",
+      "label": "PropertyFlow AI \u2014 competitor pricing and features",
       "url": "https://propertyflow.ai"
     }
   ]

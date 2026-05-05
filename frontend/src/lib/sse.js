@@ -102,5 +102,7 @@ export async function streamGeneration(payload, { signal, onEvent } = {}) {
     }
   } finally {
     reader.releaseLock();
+    // Explicitly cancel the stream to release browser resources
+    try { response.body.cancel(); } catch { /* ignore */ }
   }
 }

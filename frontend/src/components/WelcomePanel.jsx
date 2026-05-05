@@ -7,11 +7,11 @@ export function WelcomePanel({ items, onSelectPrompt, backendStatus }) {
   return (
     <div className="welcome-panel">
       <div className="welcome-panel__content">
-        <p className="welcome-panel__eyebrow">Chat-first launch builder</p>
-        <h1>What are you launching next?</h1>
+        <p className="welcome-panel__eyebrow">AI-powered launch builder</p>
+        <h1>Turn your idea into a launch package.</h1>
         <p className="welcome-panel__copy">{helperCopy}</p>
 
-        <p className="welcome-panel__try">Try one of these to get started ↓</p>
+        <p className="welcome-panel__try">Pick a prompt to get started ↓</p>
 
         <div className="welcome-grid">
           {items.map((item) => (

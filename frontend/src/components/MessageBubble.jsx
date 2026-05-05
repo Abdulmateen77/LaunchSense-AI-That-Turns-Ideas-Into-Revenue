@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { memo, useState } from "react";
 import { exportPackageAsText, downloadTextFile } from "../lib/exportPackage";
 import LandingPageCard from "./LandingPageCard";
 
@@ -480,7 +480,7 @@ function renderMessageContent(message, onStartGeneration, storedPackage) {
   }
 }
 
-export function MessageBubble({ message, onStartGeneration, storedPackage }) {
+export const MessageBubble = memo(function MessageBubble({ message, onStartGeneration, storedPackage }) {
   const isUser = message.role === "user";
   const isSystem = message.role === "system";
   const avatarLabel = isUser ? "U" : isSystem ? "SYS" : "AI";
@@ -506,4 +506,4 @@ export function MessageBubble({ message, onStartGeneration, storedPackage }) {
       </div>
     </article>
   );
-}
+});

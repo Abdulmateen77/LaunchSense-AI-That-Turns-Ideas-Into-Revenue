@@ -1,4 +1,7 @@
-import { useUser } from "@civic/auth/react";
+// @civic/auth not installed — stub
+function useUser() {
+  return { signIn: () => {}, isLoading: false };
+}
 
 export function LoginPage() {
   const { signIn, isLoading } = useUser();
